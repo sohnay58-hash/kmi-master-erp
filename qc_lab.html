@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>KMI QC Lab ERP (KMI-QC-003)</title>
+<style>
+  *{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{margin:0;background:#f1f5f9;color:#1e293b;padding:10px;padding-bottom:60px}
+  .wrap{max-width:1100px;margin:0 auto}
+  .hdr{background:#0f172a;color:#fff;padding:10px 14px;border-radius:8px;margin-bottom:10px}
+  .hdr h1{margin:0;font-size:16px}
+  .hdr small{color:#94a3b8;font-size:11px}
+  .card{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:10px}
+  .card h2{margin:0 0 8px;font-size:14px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:4px;display:flex;justify-content:space-between}
+  .g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:7px}
+  .g6{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px;margin-top:7px}
+  label{display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:2px}
+  input,select{width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:12px;text-align:center}
+  .g4 input,.g4 select,.g6 input{text-align:left}
+  input.res{background:#e0f2fe;font-weight:700;color:#0369a1;border-color:#bae6fd}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{border:1px solid #cbd5e1;padding:4px;text-align:center}
+  th{background:#f8fafc;font-weight:700}
+  tr.avg{background:#dbeafe;font-weight:700;color:#1e3a8a}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .btn{padding:8px 14px;border:none;border-radius:5px;font-weight:700;cursor:pointer;font-size:12px;color:#fff}
+  @media print{.no-print,#c-bar{display:none!important}body{background:#fff;padding:0}.card{border:1px solid #000;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h1>Quality Control Lab — MDF Board Test Report (Doc: KMI-QC-003 | Rev: 01)</h1>
+    <small>کوالٹی کنٹرول لیب — ایم ڈی ایف بورڈ ٹیسٹ رپورٹ | Issued: 2022-09-01 | Reviewed: 2026-01-01 | QA Officer / Plant Manager</small>
+  </div>
+
+  <div class="card">
+    <h2>1. Shift & Line Parameters <span>پروڈکشن اور لائن تفصیلات</span></h2>
+    <div class="g4">
+      <div><label>Date (تاریخ)</label><input type="date" id="repDate" value="2026-11-29"></div>
+      <div><label>Time (ٹائم)</label><input type="time" id="repTime" value="22:30"></div>
+      <div><label>Shift (شفٹ)</label><select id="repShift"><option>Day (ڈے)</option><option selected>Night (نائٹ)</option></select></div>
+      <div><label>Lab Analyst</label><input type="text" id="analyst" value="Sohail Asghar"></div>
+      <div><label>Production mm (Standard)</label><select id="prodThick" onchange="setStd(this.value)"><option value="18">18mm</option><option value="17" selected>17mm</option><option value="16">16mm</option><option value="15">15mm</option><option value="10">10mm</option><option value="9">9mm</option><option value="6.5">6.5mm</option></select></div>
+      <div><label>Line Speed (m/min)</label><input type="number" step="0.1" id="lineSpeed" value="13.3"></div>
+      <div><label>Board Density</label><input type="number" step="0.01" id="lineDensity" value="701.48"></div>
+      <div><label>Online Moisture %</label><input type="number" step="0.01" id="onlineMoist" value="12.92"></div>
+      <div><label>Dryer Moisture %</label><input type="number" step="0.01" id="dryerMoist" value="8.89"></div>
+      <div><label>Unsanded Wt (kg)</label><input type="number" step="0.01" id="unsandedWt" value="42.55"></div>
+      <div><label>Sanded Wt (kg)</label><input type="number" step="0.01" id="sandedWt" value="35.5" oninput="calc()"></div>
+      <div><label>Press Cycle (sec)</label><input type="number" step="0.1" id="pressTime" value="198.5"></div>
+      <div><label>Shave Off (mm)</label><input type="number" step="0.1" id="shaveOff" value="234"></div>
+      <div><label>Press Plate No.</label><input type="number" id="plateNo" value="9"></div>
+      <div><label>Press Temp (°C)</label><input type="number" step="0.1" id="pressTemp" value="203"></div>
+    </div>
+    <div style="margin-top:8px;padding:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;">
+      <label style="color:#0f172a;margin-bottom:5px;">Target Standard Limits (Editable — Minimum / Max Range)</label>
+      <div class="g6" style="margin-top:0;">
+        <div><label>Min Wt (kg)</label><input type="number" step="0.1" id="stW1" value="35" oninput="calc()"></div>
+        <div><label>Max Wt (kg)</label><input type="number" step="0.1" id="stW2" value="37" oninput="calc()"></div>
+        <div><label>Min Density</label><input type="number" step="1" id="stD1" value="690" oninput="calc()"></div>
+        <div><label>Max Density</label><input type="number" step="1" id="stD2" value="730" oninput="calc()"></div>
+        <div><label>Min Bending (≥)</label><input type="number" step="0.1" id="stBs" value="20.00" oninput="calc()"></div>
+        <div><label>Min IB (≥)</label><input type="number" step="0.01" id="stIb" value="0.60" oninput="calc()"></div>
+        <div><label>Min Moist %</label><input type="number" step="0.1" id="stM1" value="3.5" oninput="calc()"></div>
+        <div><label>Max Moist %</label><input type="number" step="0.1" id="stM2" value="6.5" oninput="calc()"></div>
+      </div>
+    </div>
+
+    <div class="g6">
+      <div><label>Safeda %</label><input type="number" id="w1" value="90"></div>
+      <div><label>Sumbal %</label><input type="number" id="w2" value="10"></div>
+      <div><label>Poplar %</label><input type="number" id="w3" value="0"></div>
+      <div><label>Mango %</label><input type="number" id="w4" value="0"></div>
+      <div><label>Mix Gutka %</label><input type="number" id="w5" value="0"></div>
+      <div><label>Khagal %</label><input type="number" id="w6" value="0"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>2. Density (kg/m³) <span>ڈینسٹی</span></h2>
+    <table>
+      <thead><tr><th>#</th><th>Position</th><th>Thick (mm)</th><th>Len (mm)</th><th>Wid (mm)</th><th>Sample Wt (g)</th><th>Density (kg/m³)</th></tr></thead>
+      <tbody id="tbDen"></tbody>
+      <tfoot><tr class="avg"><td colspan="2">AVERAGE</td><td id="adt">0</td><td id="adl">0</td><td id="adw">0</td><td id="adm">0</td><td id="adr">0</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. Bending Strength (N/mm²) <span>بینڈنگ اسٹرینتھ</span></h2>
+    <table>
+      <thead><tr><th>#</th><th>Position</th><th>Thick (mm)</th><th>Len (mm)</th><th>Wid (mm)</th><th>Load (N)</th><th>BS (N/mm²)</th></tr></thead>
+      <tbody id="tbBs"></tbody>
+      <tfoot><tr class="avg"><td colspan="2">AVERAGE</td><td id="abt">0</td><td id="abl">0</td><td id="abw">0</td><td id="abf">0</td><td id="abr">0</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>4. Internal Bonding (N/mm²) <span>انٹرنل بانڈنگ</span></h2>
+    <table>
+      <thead><tr><th>#</th><th>Position</th><th>Sample Wt (g)</th><th>Len (mm)</th><th>Wid (mm)</th><th>Load (N)</th><th>IB (N/mm²)</th></tr></thead>
+      <tbody id="tbIb"></tbody>
+      <tfoot><tr class="avg"><td colspan="2">AVERAGE</td><td id="aim">0</td><td id="ail">0</td><td id="aiw">0</td><td id="aif">0</td><td id="air">0</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>5. Moisture Content % <span>موائسچر کانٹینٹ %</span></h2>
+    <table>
+      <thead><tr><th>#</th><th>Position</th><th>Before Dry Wt (g)</th><th>After Dry Wt (g)</th><th>Moisture %</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Left</td><td><input type="number" step="0.01" id="mw1" value="117.39" oninput="calc()"></td><td><input type="number" step="0.01" id="md1" value="111.36" oninput="calc()"></td><td><input class="res" id="mr1" readonly></td></tr>
+        <tr><td>2</td><td>Right</td><td><input type="number" step="0.01" id="mw2" value="118.12" oninput="calc()"></td><td><input type="number" step="0.01" id="md2" value="111.82" oninput="calc()"></td><td><input class="res" id="mr2" readonly></td></tr>
+      </tbody>
+      <tfoot><tr class="avg"><td colspan="2">AVERAGE</td><td id="amw">0</td><td id="amd">0</td><td id="amr">0%</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="btns no-print">
+    <button class="btn" style="background:#16a34a" onclick="saveRep()">💾 Save Report to Cloud</button>
+    <button class="btn" style="background:#0284c7" onclick="window.print()">🖨️ Print Official Report</button>
+    <button class="btn" style="background:#334155" onclick="expCSV()">📥 Export CSV</button>
+  </div>
+
+  <div class="card no-print">
+    <h2>Saved QC Lab Reports History</h2>
+    <table>
+      <thead><tr><th>Date & Time</th><th>Shift</th><th>Thick</th><th>Density</th><th>Bending</th><th>IB</th><th>Moisture</th><th>Del</th></tr></thead>
+      <tbody id="hist"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="c-bar" style="position:fixed;bottom:10px;right:10px;background:#1e293b;color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;display:flex;align-items:center;gap:6px">
+  <span id="c-dot" style="height:8px;width:8px;background:#f59e0b;border-radius:50%;display:inline-block"></span>
+  <span id="c-txt">Connecting...</span>
+</div>
+
+<script>
+const rows = "Left,16.84,230.29,609,29.35,1439|Left,16.85,231.22,628,29.82,1496|Center,16.83,230.40,635,29.93,1433|Center,16.83,229.33,619,29.99,1504|Right,16.85,232.36,717,30.45,1518|Right,16.86,231.59,687,29.92,1536".split("|");
+rows.forEach((row, idx) => {
+  const i = idx + 1, c = row.split(",");
+  const p = c.shift(), th = c.shift(), dm = c.shift(), bf = c.shift(), im = c.shift(), inf = c.shift();
+  document.getElementById("tbDen").innerHTML += `<tr><td>${i}</td><td>${p}</td><td><input type="number" step="0.01" id="dt${i}" value="${th}" oninput="calc()"></td><td><input type="number" id="dl${i}" value="390" oninput="calc()"></td><td><input type="number" id="dw${i}" value="50" oninput="calc()"></td><td><input type="number" step="0.01" id="dm${i}" value="${dm}" oninput="calc()"></td><td><input class="res" id="dr${i}" readonly></td></tr>`;
+  document.getElementById("tbBs").innerHTML += `<tr><td>${i}</td><td>${p}</td><td><input type="number" step="0.01" id="bt${i}" value="${th}" oninput="calc()"></td><td><input type="number" id="bl${i}" value="390" oninput="calc()"></td><td><input type="number" id="bw${i}" value="50" oninput="calc()"></td><td><input type="number" id="bf${i}" value="${bf}" oninput="calc()"></td><td><input class="res" id="br${i}" readonly></td></tr>`;
+  document.getElementById("tbIb").innerHTML += `<tr><td>${i}</td><td>${p}</td><td><input type="number" step="0.01" id="im${i}" value="${im}" oninput="calc()"></td><td><input type="number" id="il${i}" value="50" oninput="calc()"></td><td><input type="number" id="iw${i}" value="50" oninput="calc()"></td><td><input type="number" id="if${i}" value="${inf}" oninput="calc()"></td><td><input class="res" id="ir${i}" readonly></td></tr>`;
+});
+
+const v=i=>parseFloat(document.getElementById(i).value)||0, s=(i,x)=>document.getElementById(i).value=x, t=(i,x)=>document.getElementById(i).innerText=x;
+
+function setStd(th) {
+  let str = "35,37,690,730,20.00,0.60";
+  if (th === "18")  str = "36,38,670,710,20.00,0.55";
+  if (th === "16")  str = "32,34,670,715,22.00,0.60";
+  if (th === "15")  str = "31,33,695,750,22.00,0.60";
+  if (th === "10")  str = "21,23,705,770,25.00,0.65";
+  if (th === "9")   str = "20,22,745,820,25.00,0.65";
+  if (th === "6.5") str = "14,16,725,825,28.00,0.70";
+  const a = str.split(",");
+  s('stW1', a.shift()); s('stW2', a.shift());
+  s('stD1', a.shift()); s('stD2', a.shift());
+  s('stBs', a.shift()); s('stIb', a.shift());
+  calc();
+}
+
+function mark(id, ok, isCell) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.background = ok ? "#dcfce7" : "#fee2e2";
+  el.style.color = ok ? "#166534" : "#b91c1c";
+  if (!isCell) el.style.borderColor = ok ? "#86efac" : "#fca5a5";
+}
+
+function calc() {
+  const pt = v('prodThick') || 17;
+  const w1 = v('stW1'), w2 = v('stW2');
+  const d1 = v('stD1'), d2 = v('stD2');
+  const minBs = v('stBs'), minIb = v('stIb');
+  const m1 = v('stM1'), m2 = v('stM2');
+
+  const sw = v('sandedWt');
+  mark('sandedWt', sw >= w1 && sw <= w2, false);
+
+  let sdt=0,sdl=0,sdw=0,sdm=0,sdr=0,sbt=0,sbl=0,sbw=0,sbf=0,sbr=0,sim=0,sil=0,siw=0,sif=0,sir=0;
+  for (let i = 1; i <= 6; i++) {
+    let dt=v('dt'+i), dl=v('dl'+i), dw=v('dw'+i), dm=v('dm'+i);
+    let dr = (dt && dl && dw) ? (dm * 1e6) / (dt * dl * dw) : 0;
+    s('dr'+i, dr.toFixed(2));
+    mark('dr'+i, dr >= d1 && dr <= d2, false);
+    sdt+=dt; sdl+=dl; sdw+=dw; sdm+=dm; sdr+=dr;
+
+    let bt=v('bt'+i), bl=v('bl'+i), bw=v('bw'+i), bf=v('bf'+i);
+    let br = (pt && bw) ? (bf * 3 * bl) / (2 * bw * pt * pt) : 0;
+    s('br'+i, br.toFixed(2));
+    mark('br'+i, br >= minBs, false);
+    sbt+=bt; sbl+=bl; sbw+=bw; sbf+=bf; sbr+=br;
+
+    let im=v('im'+i), il=v('il'+i), iw=v('iw'+i), inf=v('if'+i);
+    let ir = (il && iw) ? inf / (il * iw) : 0;
+    s('ir'+i, ir.toFixed(4));
+    mark('ir'+i, ir >= minIb, false);
+    sim+=im; sil+=il; siw+=iw; sif+=inf; sir+=ir;
+  }
+
+  let avgDen = sdr/6, avgBs = sbr/6, avgIb = sir/6;
+  t('adt',(sdt/6).toFixed(2)); t('adl',(sdl/6).toFixed(0)); t('adw',(sdw/6).toFixed(0)); t('adm',(sdm/6).toFixed(2)); t('adr',avgDen.toFixed(2));
+  t('abt',(sbt/6).toFixed(2)); t('abl',(sbl/6).toFixed(0)); t('abw',(sbw/6).toFixed(0)); t('abf',(sbf/6).toFixed(2)); t('abr',avgBs.toFixed(2));
+  t('aim',(sim/6).toFixed(2)); t('ail',(sil/6).toFixed(0)); t('aiw',(siw/6).toFixed(0)); t('aif',(sif/6).toFixed(2)); t('air',avgIb.toFixed(4));
+
+  mark('adr', avgDen >= d1 && avgDen <= d2, true);
+  mark('abr', avgBs >= minBs, true);
+  mark('air', avgIb >= minIb, true);
+
+  let mw1=v('mw1'), md1=v('md1'), mr1 = md1 ? ((mw1 - md1) / md1) * 100 : 0;
+  let mw2=v('mw2'), md2=v('md2'), mr2 = md2 ? ((mw2 - md2) / md2) * 100 : 0;
+  let avgMo = (mr1 + mr2) / 2;
+  s('mr1', mr1.toFixed(2) + '%'); mark('mr1', mr1 >= m1 && mr1 <= m2, false);
+  s('mr2', mr2.toFixed(2) + '%'); mark('mr2', mr2 >= m1 && mr2 <= m2, false);
+  t('amw', ((mw1+mw2)/2).toFixed(2)); t('amd', ((md1+md2)/2).toFixed(2)); t('amr', avgMo.toFixed(2) + '%');
+  mark('amr', avgMo >= m1 && avgMo <= m2, true);
+}
+
+const KEY="kmi_qc_v7",URL_QC=atob("aHR0cHM6Ly9rbWktcHJvZHVjdGlvbi1kZWZhdWx0LXJ0ZGIuZmlyZWJhc2Vpby5jb20va21pX3FjX2xhYl9kYXRhLmpzb24=");
+
+const getL=()=>JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function saveRep(){
+  calc(); let l=getL();
+  l.unshift({id:Date.now(),d:document.getElementById('repDate').value,tm:document.getElementById('repTime').value,sh:document.getElementById('repShift').value,th:document.getElementById('prodThick').value,den:document.getElementById('adr').innerText,bs:document.getElementById('abr').innerText,ib:document.getElementById('air').innerText,mo:document.getElementById('amr').innerText});
+  localStorage.setItem(KEY,JSON.stringify(l)); render(); push(); alert("Saved to Cloud!");
+}
+
+function delRep(id){if(!confirm("Delete?"))return;localStorage.setItem(KEY,JSON.stringify(getL().filter(x=>x.id!==id)));render();push();}
+
+function render(){
+  let l=getL(),h=document.getElementById('hist');
+  h.innerHTML=l.length?"":"<tr><td colspan='8'>No reports saved yet.</td></tr>";
+  l.forEach(r=>{h.innerHTML+=`<tr><td>${r.d} ${r.tm}</td><td>${r.sh}</td><td>${r.th}mm</td><td>${r.den}</td><td>${r.bs}</td><td>${r.ib}</td><td>${r.mo}</td><td><button class="btn" style="background:#dc2626;padding:3px 8px" onclick="delRep(${r.id})">Del</button></td></tr>`;});
+}
+
+function expCSV(){
+  let c="Date,Time,Shift,Thick,Density,Bending,IB,Moisture\n";
+  getL().forEach(r=>{c+=`${r.d},${r.tm},${r.sh},${r.th},${r.den},${r.bs},${r.ib},${r.mo}\n`;});
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download="KMI_QC_Reports.csv";a.click();
+}
+
+function push(){
+  fetch(URL_QC,{method:"PUT",headers:{"Content-Type":"application/json"},body:localStorage.getItem(KEY)||"[]"})
+    .then(r=>{if(!r.ok)throw 0;t('c-txt',"Saved to Cloud");document.getElementById('c-dot').style.background="#22c55e";})
+    .catch(()=>{t('c-txt',"Offline");document.getElementById('c-dot').style.background="#ef4444";});
+}
+
+fetch(URL_QC).then(r=>r.json()).then(d=>{if(Array.isArray(d)){localStorage.setItem(KEY,JSON.stringify(d));render();}t('c-txt',"QC Cloud Synced");document.getElementById('c-dot').style.background="#22c55e";}).catch(()=>{t('c-txt',"Offline");document.getElementById('c-dot').style.background="#ef4444";});
+calc(); render();
+</script>
+</body>
+</html>

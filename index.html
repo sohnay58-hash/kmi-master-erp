@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KMI Production Master ERP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { display: flex; flex-direction: column; height: 100vh; background: #0f172a; }
+    header { background: #0f172a; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; }
+    header h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
+    nav { display: flex; background: #1e293b; overflow-x: auto; }
+    nav button { flex: 1; padding: 11px 8px; border: none; background: transparent; color: #94a3b8; font-size: 12px; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+    nav button.active { color: #fff; border-bottom: 3px solid #22c55e; background: #334155; }
+    iframe { flex: 1; width: 100%; border: none; background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏭 KMI Board Plant — Master ERP</h1>
+  </header>
+  <nav>
+    <button class="active" onclick="openTab('production_sorting.html', this)">1. Production & Sorting</button>
+    <button onclick="openTab('powder_glue.html', this)">2. Powder & Glue</button>
+    <button onclick="openTab('qc_lab.html', this)">3. QC Lab Report</button>
+  </nav>
+  <iframe id="erp-frame" src="production_sorting.html"></iframe>
+
+  <script>
+    function openTab(page, btn) {
+      document.getElementById('erp-frame').src = page;
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
