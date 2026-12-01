@@ -4,11 +4,19 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Board Manufacturing ERP — Powder &amp; Glue Consumption</title>
-  input[type="month"], #monthFilter, #filterMonth {
-    background: #ffffff !important; color: #000000 !important; border: 2px solid #22c55e !important;
-    font-weight: 800 !important; font-size: 13px !important; height: 34px !important; padding: 4px 8px !important;
-    display: inline-block !important; width: auto !important; min-width: 150px !important;
-  }
+ <style>
+input[type="month"], #monthFilter, #filterMonth {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #22c55e !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  height: 34px !important;
+  padding: 4px 8px !important;
+  display: inline-block !important;
+  width: auto !important;
+  min-width: 150px !important;
+}
 
 <style>
   * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
@@ -256,7 +264,10 @@ window.addEventListener("load", function() {
       <button onclick="backupJSON()">Backup (.json)</button>
       <button onclick="document.getElementById('restoreFile').click()">Restore (.json)</button>
       <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreJSON(event)">
-      <button class="btn-primary" onclick="window.print()">🖨 Print Date-Wise Summary</button>
+      <button type="button" onclick="window.print()" style="background:#ffffff; color:#000000; font-weight:bold; padding:8px 12px; border-radius:6px; cursor:pointer; border:none;">🖨 Print Summary</button>
+
+<button type="button" onclick="downloadPDF()" style="background:#ef4444; color:#ffffff; font-weight:bold; padding:8px 12px; border-radius:6px; cursor:pointer; border:none;">📄 Download PDF</button>
+
     </div>
   </div>
 
@@ -1567,6 +1578,27 @@ window.addEventListener("load", function() {
     origRemove.apply(this, arguments);
     pushToCloud();
   };
+</script>
+
+<!-- PDF Download Library & Function -->
+<style>
+@media print {
+  .no-print, button, input, select, form { display: none !important; }
+  .print-only-header { display: block !important; }
+  body, .container { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; background: #ffffff !important; }
+  table { width: 100% !important; border-collapse: collapse !important; font-size: 11px !important; }
+  th, td { border: 1px solid #000000 !important; padding: 4px !important; color: #000000 !important; }
+}
+</style>
+
+<script>
+function downloadPDF() {
+  const monthVal = document.getElementById('filterMonth') ? document.getElementById('filterMonth').value : 'Report';
+  const oldTitle = document.title;
+  document.title = 'Board_Manufacturing_Summary_' + monthVal;
+  window.print();
+  setTimeout(() => { document.title = oldTitle; }, 1000);
+}
 </script>
 
 
