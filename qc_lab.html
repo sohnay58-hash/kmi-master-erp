@@ -96,20 +96,21 @@
         <div><label>Min Density</label><input type="number" step="1" id="stD1" value="690" oninput="calc()"></div>
         <div><label>Max Density</label><input type="number" step="1" id="stD2" value="730" oninput="calc()"></div>
         <div><label>Min Bending (≥)</label><input type="number" step="0.1" id="stBs" value="20.00" oninput="calc()"></div>
-        <div><label>Min IB (≥)</label><input type="number" step="0.01" id="stIb" value="0.60" oninput="calc()"></div>
+                <div><label>Min IB (≥)</label><input type="number" step="0.01" id="stIb" value="0.50" oninput="calc()"></div>
         <div><label>Min Moist %</label><input type="number" step="0.1" id="stM1" value="3.5" oninput="calc()"></div>
         <div><label>Max Moist %</label><input type="number" step="0.1" id="stM2" value="6.5" oninput="calc()"></div>
       </div>
     </div>
-
+    <div style="margin-top:8px;"><label>Wood Recipe % (لکڑی کی ریسیپی)</label></div>
     <div class="g6">
-      <div><label>Safeda %</label><input type="number" id="w1" value="90"></div>
-      <div><label>Sumbal %</label><input type="number" id="w2" value="10"></div>
-      <div><label>Poplar %</label><input type="number" id="w3" value="0"></div>
-      <div><label>Mango %</label><input type="number" id="w4" value="0"></div>
-      <div><label>Mix Gutka %</label><input type="number" id="w5" value="0"></div>
-      <div><label>Khagal %</label><input type="number" id="w6" value="0"></div>
+      <div><label>Safeda (سفیدہ %)</label><input type="number" id="w1" value=""></div>
+      <div><label>Sumbal (سنبل %)</label><input type="number" id="w2" value=""></div>
+      <div><label>Poplar (پاپولر %)</label><input type="number" id="w3" value=""></div>
+      <div><label>Mango (مینگو %)</label><input type="number" id="w4" value=""></div>
+      <div><label>Mix Gutka (مکس گٹکا %)</label><input type="number" id="w5" value=""></div>
+      <div><label>Khagal (کھگل %)</label><input type="number" id="w6" value=""></div>
     </div>
+
   </div>
   <div class="card">
     <h2>2. Density (kg/m³) <span>ڈینسٹی</span></h2>
@@ -143,8 +144,9 @@
     <table>
       <thead><tr><th>#</th><th>Position</th><th>Before Dry Wt (g)</th><th>After Dry Wt (g)</th><th>Moisture %</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td>Left</td><td><input type="number" step="0.01" id="mw1" value="117.39" oninput="calc()"></td><td><input type="number" step="0.01" id="md1" value="111.36" oninput="calc()"></td><td><input class="res" id="mr1" readonly></td></tr>
-        <tr><td>2</td><td>Right</td><td><input type="number" step="0.01" id="mw2" value="118.12" oninput="calc()"></td><td><input type="number" step="0.01" id="md2" value="111.82" oninput="calc()"></td><td><input class="res" id="mr2" readonly></td></tr>
+                <tr><td>1</td><td>Left (لیفٹ)</td><td><input type="number" step="0.01" id="mw1" value="" oninput="calc()"></td><td><input type="number" step="0.01" id="md1" value="" oninput="calc()"></td><td><input class="res" id="mr1" readonly></td></tr>
+        <tr><td>2</td><td>Right (رائیٹ)</td><td><input type="number" step="0.01" id="mw2" value="" oninput="calc()"></td><td><input type="number" step="0.01" id="md2" value="" oninput="calc()"></td><td><input class="res" id="mr2" readonly></td></tr>
+
       </tbody>
       <tfoot><tr class="avg"><td colspan="2">AVERAGE</td><td id="amw">0</td><td id="amd">0</td><td id="amr">0%</td></tr></tfoot>
     </table>
@@ -156,13 +158,41 @@
     <button class="btn" style="background:#334155" onclick="expCSV()">📥 Export CSV</button>
   </div>
 
-  <div class="card no-print">
-    <h2>Saved QC Lab Reports History</h2>
+    <div class="card no-print">
+    <h2>Saved QC Lab Reports & Monthly Averages</h2>
+    <div class="g2" style="margin-bottom:8px;">
+      <div>
+        <label>Filter Month (مہینہ منتخب کریں)</label>
+        <select id="fMonth" onchange="render()"><option value="ALL">All Months (تمام مہینے)</option></select>
+      </div>
+      <div>
+        <label>Filter Thickness (تھکنیس منتخب کریں)</label>
+        <select id="fThick" onchange="render()">
+          <option value="ALL">All Thicknesses</option>
+          <option value="18">18mm</option>
+          <option value="17">17mm</option>
+          <option value="16">16mm</option>
+          <option value="15">15mm</option>
+          <option value="10">10mm</option>
+          <option value="9">9mm</option>
+          <option value="6.5">6.5mm</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:11px;font-weight:800;color:#0369a1;margin:6px 0 3px;">📊 Thickness-Wise Monthly Results Average</div>
     <table>
-      <thead><tr><th>Date & Time</th><th>Shift</th><th>Thick</th><th>Density</th><th>Bending</th><th>IB</th><th>Moisture</th><th>Del</th></tr></thead>
+      <thead><tr><th>Thick</th><th>Tests</th><th>Avg Den</th><th>Avg BS</th><th>Avg IB</th><th>Avg Moist</th></tr></thead>
+      <tbody id="thAvgBody"></tbody>
+    </table>
+
+    <div style="font-size:11px;font-weight:800;color:#0f172a;margin:10px 0 3px;">📅 Day-Wise Lab Test Reports</div>
+    <table>
+      <thead><tr><th>Date/Time</th><th>Shift</th><th>Thick</th><th>Den</th><th>BS</th><th>IB</th><th>Moist</th><th>Del</th></tr></thead>
       <tbody id="hist"></tbody>
     </table>
   </div>
+
 </div>
 
 <div id="c-bar" style="position:fixed;bottom:10px;right:10px;background:#1e293b;color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;display:flex;align-items:center;gap:6px">
@@ -184,18 +214,20 @@ rows.forEach((p, idx) => {
 const v=i=>parseFloat(document.getElementById(i).value)||0, s=(i,x)=>document.getElementById(i).value=x, t=(i,x)=>document.getElementById(i).innerText=x;
 
 function setStd(th) {
-  let str = "35,37,690,730,20.00,0.60";
-  if (th === "18")  str = "36,38,670,710,20.00,0.55";
-  if (th === "16")  str = "32,34,670,715,22.00,0.60";
-  if (th === "15")  str = "31,33,695,750,22.00,0.60";
-  if (th === "10")  str = "21,23,705,770,25.00,0.65";
-  if (th === "9")   str = "20,22,745,820,25.00,0.65";
-  if (th === "6.5") str = "14,16,725,825,28.00,0.70";
+  let str = "35,37,690,730,20.00,0.50,3.5,6.5";
+  if (th === "18")  str = "36,38,670,710,20.00,0.50,3.5,6.5";
+  if (th === "16")  str = "32,34,670,730,20.00,0.50,3.5,6.5";
+  if (th === "15")  str = "31,33,695,750,20.00,0.50,3.5,6.5";
+  if (th === "10")  str = "21,23,705,770,25.00,0.50,3.5,6.5";
+  if (th === "9")   str = "20,22,745,820,25.00,0.50,3.5,6.5";
+  if (th === "6.5") str = "14,16,725,825,28.00,0.50,3.5,6.5";
   const a = str.split(",");
   s('stW1', a.shift()); s('stW2', a.shift());
   s('stD1', a.shift()); s('stD2', a.shift());
   s('stBs', a.shift()); s('stIb', a.shift());
+  s('stM1', a.shift()); s('stM2', a.shift());
   calc();
+
 }
 
 function mark(id, ok, isCell) {
@@ -262,11 +294,74 @@ function saveRep(){
 
 function delRep(id){if(!confirm("Delete?"))return;localStorage.setItem(KEY,JSON.stringify(getL().filter(x=>x.id!==id)));render();push();}
 
-function render(){
-  let l=getL(),h=document.getElementById('hist');
-  h.innerHTML=l.length?"":"<tr><td colspan='8'>No reports saved yet.</td></tr>";
-  l.forEach(r=>{h.innerHTML+=`<tr><td>${r.d} ${r.tm}</td><td>${r.sh}</td><td>${r.th}mm</td><td>${r.den}</td><td>${r.bs}</td><td>${r.ib}</td><td>${r.mo}</td><td><button class="btn" style="background:#dc2626;padding:3px 7px;width:auto" onclick="delRep(${r.id})">Del</button></td></tr>`;});
+function render() {
+  const all = getL();
+  const mSel = document.getElementById("fMonth");
+  const tSel = document.getElementById("fThick");
+  const curM = mSel ? mSel.value : "ALL";
+  const curT = tSel ? tSel.value : "ALL";
+
+  // 1. Auto-fill saved months in dropdown
+  if (mSel) {
+    const mMap = new Map();
+    all.forEach(r => {
+      if (r.d && r.d.length >= 7) mMap.set(r.d.slice(0, 7), true);
+    });
+    const months = Array.from(mMap.keys()).sort().reverse();
+    let mOpts = `<option value="ALL">All Months (تمام مہینے)</option>`;
+    months.forEach(m => { mOpts += `<option value="${m}">${m}</option>`; });
+    mSel.innerHTML = mOpts;
+    if (curM !== "ALL" && mMap.has(curM)) mSel.value = curM;
+  }
+
+  const activeM = mSel ? mSel.value : "ALL";
+  const activeT = tSel ? tSel.value : "ALL";
+
+  // 2. Filter records by Month & Thickness
+  const monthFiltered = all.filter(r => activeM === "ALL" || (r.d && r.d.startsWith(activeM)));
+  const finalFiltered = monthFiltered.filter(r => activeT === "ALL" || String(r.th) === activeT);
+
+  // 3. Calculate Thickness-Wise Monthly Averages
+  const grp = new Map();
+  finalFiltered.forEach(r => {
+    const k = String(r.th || "N/A");
+    if (!grp.has(k)) grp.set(k, { n: 0, den: 0, bs: 0, ib: 0, mo: 0 });
+    const g = grp.get(k);
+    g.n += 1;
+    g.den += parseFloat(r.den) || 0;
+    g.bs += parseFloat(r.bs) || 0;
+    g.ib += parseFloat(r.ib) || 0;
+    g.mo += parseFloat(String(r.mo).replace("%", "")) || 0;
+  });
+
+  const avgBody = document.getElementById("thAvgBody");
+  if (avgBody) {
+    avgBody.innerHTML = grp.size ? "" : "<tr><td colspan='6'>No data for selected month/thickness.</td></tr>";
+    grp.forEach((g, k) => {
+      avgBody.innerHTML += `<tr class="avg"><td>${k}mm</td><td>${g.n}</td><td>${(g.den/g.n).toFixed(2)}</td><td>${(g.bs/g.n).toFixed(2)}</td><td>${(g.ib/g.n).toFixed(4)}</td><td>${(g.mo/g.n).toFixed(2)}%</td></tr>`;
+    });
+  }
+
+  // 4. Render Day-Wise Table
+  const h = document.getElementById("hist");
+  h.innerHTML = finalFiltered.length ? "" : "<tr><td colspan='8'>No reports saved yet.</td></tr>";
+  finalFiltered.forEach(r => {
+    h.innerHTML += `<tr><td>${r.d} ${r.tm}</td><td>${r.sh}</td><td>${r.th}mm</td><td>${r.den}</td><td>${r.bs}</td><td>${r.ib}</td><td>${r.mo}</td><td><button class="btn" style="background:#dc2626;padding:3px 7px;width:auto" onclick="delRep(${r.id})">Del</button></td></tr>`;
+  });
 }
+
+function expCSV() {
+  const activeM = document.getElementById("fMonth") ? document.getElementById("fMonth").value : "ALL";
+  const activeT = document.getElementById("fThick") ? document.getElementById("fThick").value : "ALL";
+  const list = getL().filter(r => (activeM === "ALL" || (r.d && r.d.startsWith(activeM))) && (activeT === "ALL" || String(r.th) === activeT));
+  let c = "Date,Time,Shift,Thick,Density,Bending,IB,Moisture\n";
+  list.forEach(r => { c += `${r.d},${r.tm},${r.sh},${r.th},${r.den},${r.bs},${r.ib},${r.mo}\n`; });
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([c], { type: "text/csv" }));
+  a.download = `KMI_QC_Reports_${activeM}_${activeT}mm.csv`;
+  a.click();
+}
+
 
 function expCSV(){
   let c="Date,Time,Shift,Thick,Density,Bending,IB,Moisture\n";
